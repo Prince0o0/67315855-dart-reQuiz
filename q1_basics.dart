@@ -1,54 +1,47 @@
-const double vatRate = 0.07;
+const double vatRate = 0.7 ;
 
-void main() {
-  final shopName = 'Dart Cafe';
-  print('shopName: $shopName');
-  print('vatRate: $vatRate');
-  print('-------------');
+double calcTotal({required int price , required int qty, double discount = 0}){
+  double subtotal = (price * qty).toDouble();
+  double afterDiscount = subtotal - discount;
+  double total = afterDiscount * (1 + vatRate);
+  return total;
+}
 
-  List<String> categories = ['Drink', 'Food', 'Dessert'];{
-  }
+void main(){
+  String shopName = "Dart cafe";
+  print("Welcome to $shopName");
 
-  Map<String, int> menu = {
-    'Coffee': 55, 
-    'Tea': 50, 
-    'Sandwich': 25, 
-    'Taco': 40, 
-    'Salad': 70
-    
-    };
-  }
+  List<String> catagories = ["เครื่องดื่ม", "ขนมหวาน", "อาหารจานเดียว"];
 
-    print('ShopCategories: $categories');
-    print('TotalMenuItems: ${menu.length}');
-    print('Menu : ${menu['Coffee']} Baht');
-    print('--------------');
+  Map<String, double> menu = {
+  "ชาเย็น": 30.0,
+  "กาแฟเย็น": 35.0,
+  "เค้กช็อกโกแลต": 55.0,
+  "ข้าวผัด": 55.0,
 
-    for (var item in categories) {
-      if (menu[item]! >= 50) {
-        print('Item: $item, Price: ${menu[item]} Baht');
-        print('----------------');
-      }
-      // print('Item: $item, Price: ${menu[item]} Baht');
-    }
+  };
+  print("เมนูของร้าน: $catagories");
+  print("อัตราภาษี: $vatRate");
+  print("-----");
+  print("จำนวนเมนูทั้งหมด: ${menu.length}");
+  print("เมนูที่มีราคามากกว่า 50 บาท");
+  for (var entry in menu.entries){
+    if (entry.value > 50) {
+      print("${entry.key}: ${entry.value}");
+    } 
+  } 
+    print("------");
 
-    void calcTotal(int price, int qty, double discount) {
-      discount = 0;
-      final total = price * qty;
-      final discountAmount = discount;
-      final grandTotal = total - discountAmount;
-
-      print('Total: $total Baht');
-      print('Discount: $discountAmount Baht');
-      print('Grand Total: $grandTotal Baht');
-      print('-----------------');
-    }
-
-    calcTotal(55, 2, 0.0);
-
-    String? coupon;
-    print('Coupon: ${coupon ?? '0'}');
-    print('Coupon: ${coupon ?? 'No coupon'}');
+    double totalNoDiscount = calcTotal(price: 55, qty: 2);
+  double totalWithDiscount = calcTotal(price: 55, qty: 2, discount: 10);
+  print('ยอดสุทธิ(ไม่มีส่วนลด): $totalNoDiscount บาท');
+  print('ยอดสุทธิ(ส่วนลด 10 บาท): $totalWithDiscount บาท');
+  print('------');
+  
+String? coupon; 
+  print('ความยาวคูปอง: ${coupon?.length ?? 0}');
+  coupon ??= 'NO-COUPON';
+  print('คูปองหลังกำหนดค่า: $coupon');
 }
   
 
